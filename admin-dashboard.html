@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔧 IT Support</h2>
+                <p>Admin Portal</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="allBookings">
+                    <i class="fas fa-calendar-alt"></i> All Bookings
+                </a>
+                <a href="#" class="nav-item" data-page="manageBookings">
+                    <i class="fas fa-tasks"></i> Manage
+                </a>
+                <a href="#" class="nav-item" data-page="technicians">
+                    <i class="fas fa-users"></i> Technicians
+                </a>
+                <a href="login.html" class="nav-item logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-header">
+                <div class="welcome-message">
+                    <h2>Welcome, <span id="adminName">Admin</span>!</h2>
+                    <p>Manage IT support requests</p>
+                </div>
+                <div class="user-info">
+                    <div class="user-badge admin-badge">Admin</div>
+                </div>
+            </div>
+            
+            <!-- Dashboard -->
+            <div id="dashboardPage" class="page active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="stat-info">
+                            <h3 id="totalBookings">0</h3>
+                            <p>Total</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <h3 id="pendingBookings">0</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-wrench"></i>
+                        <div class="stat-info">
+                            <h3 id="inProgressBookings">0</h3>
+                            <p>In Progress</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h3 id="completedBookings">0</h3>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-bookings">
+                    <h3>Recent Bookings</h3>
+                    <div id="recentBookings"></div>
+                </div>
+            </div>
+            
+            <!-- All Bookings -->
+            <div id="allBookingsPage" class="page">
+                <h2>All Bookings</h2>
+                <div id="allBookingsList"></div>
+            </div>
+            
+            <!-- Manage Bookings -->
+            <div id="manageBookingsPage" class="page">
+                <h2>Manage Bookings</h2>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="confirmed">Confirmed</button>
+                    <button class="filter-btn" data-filter="in-progress">In Progress</button>
+                </div>
+                <div id="manageBookingsList"></div>
+            </div>
+            
+            <!-- Technicians -->
+            <div id="techniciansPage" class="page">
+                <h2>Technicians</h2>
+                <button class="btn-primary" onclick="addTechnician()">+ Add Technician</button>
+                <div id="techniciansList" class="technicians-grid"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="admin.js"></script>
+</body>
+</html>
